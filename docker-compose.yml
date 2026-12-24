@@ -1,0 +1,12 @@
+services:
+  claims-matcher:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - claims-data:/app/data
+    environment:
+      - CLAIMS_DB_PATH=/app/data/claims.db
+
+volumes:
+  claims-data:
